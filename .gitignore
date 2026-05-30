@@ -1,0 +1,10 @@
+.pio/
+lib/.cache/
+*.bin
+*.elf
+*.hex
+*.pioenvs/
+.vscode/
+.DS_Store
+firebase-debug.log
+/src/firebase_config.h
