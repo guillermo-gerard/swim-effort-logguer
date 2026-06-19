@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
     <title>Swim Effort Dashboard</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -12,52 +12,86 @@
         <h1>Swim Effort Login</h1>
         <form id="login-form">
           <input id="email" type="email" placeholder="Email" required />
-          <input
-            id="password"
-            type="password"
-            placeholder="Password"
-            required
-          />
+          <input id="password" type="password" placeholder="Password" required />
           <button type="submit">Sign In</button>
         </form>
         <p id="login-message"></p>
       </section>
 
-      <section id="dashboard-section" class="card hidden">
-        <div class="header-row">
-          <h1>Swim Sessions</h1>
-          <button id="signout-btn">Sign Out</button>
-        </div>
-        <div class="stats-grid">
-          <div>
-            <strong>Total Sessions</strong>
-            <p id="total-sessions">0</p>
+      <div id="dashboard-section" class="hidden">
+        <div class="card">
+          <div class="header-row">
+            <h1>Swim Effort</h1>
+            <button id="signout-btn" class="ghost">Sign Out</button>
           </div>
-          <div>
-            <strong>Total Distance</strong>
-            <p id="total-distance">0 m</p>
-          </div>
-          <div>
-            <strong>Average Power</strong>
-            <p id="avg-power">0 W</p>
-          </div>
+          <p id="conn-info" class="muted"></p>
         </div>
-        <div class="table-container">
-          <table>
-            <thead>
-              <tr>
-                <th>Time</th>
-                <th>Style</th>
-                <th>Distance</th>
-                <th>Power</th>
-                <th>Strokes</th>
-                <th>Rest</th>
-              </tr>
-            </thead>
-            <tbody id="session-table"></tbody>
-          </table>
-        </div>
-      </section>
+
+        <!-- LIVE -->
+        <section class="card">
+          <div class="card-title-row">
+            <h2>Live session</h2>
+            <span id="live-state" class="badge badge-idle">idle</span>
+          </div>
+
+          <div id="live-empty" class="muted">No session data yet. Start a session on the device.</div>
+
+          <div id="live-content" class="hidden">
+            <div class="live-head">
+              <span id="live-swimmer" class="live-swimmer">—</span>
+              <span id="live-style" class="chip">—</span>
+            </div>
+
+            <div class="timers">
+              <div><span class="t-label">Total</span><span id="live-total" class="t-val">0:00</span></div>
+              <div><span class="t-label">Moving</span><span id="live-moving" class="t-val">0:00</span></div>
+              <div><span class="t-label">Partial</span><span id="live-partial" class="t-val">0:00</span></div>
+            </div>
+
+            <div class="metric-grid">
+              <div><strong>Strokes</strong><p id="live-strokes">0</p></div>
+              <div><strong>Distance</strong><p id="live-distance">0 m</p></div>
+              <div><strong>Power</strong><p id="live-power">0 W</p></div>
+              <div><strong>Pace</strong><p id="live-pace">—</p></div>
+              <div><strong>Stroke rate</strong><p id="live-rate">0 spm</p></div>
+              <div><strong>SWOLF</strong><p id="live-swolf">—</p></div>
+              <div><strong>Calories</strong><p id="live-cal">0 kcal</p></div>
+              <div><strong>Force (peak)</strong><p id="live-force">0 N</p></div>
+            </div>
+
+            <div class="conditions">
+              <span class="cond-chip">🌡️ Water <b id="live-water">—</b></span>
+              <span class="cond-chip">🌤️ Air <b id="live-air">—</b></span>
+              <span class="cond-chip">💨 Wind <b id="live-wind">—</b></span>
+              <span class="cond-chip" id="live-weather">—</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROSTER -->
+        <section class="card">
+          <h2>Swimmers</h2>
+          <form id="roster-form" class="inline-form">
+            <input id="roster-name" type="text" placeholder="New swimmer name" required />
+            <button type="submit">Add</button>
+          </form>
+          <ul id="roster-list" class="roster"></ul>
+        </section>
+
+        <!-- HISTORY -->
+        <section class="card">
+          <div class="card-title-row">
+            <h2>History</h2>
+            <select id="history-swimmer"></select>
+          </div>
+          <div class="stats-grid">
+            <div><strong>Sessions</strong><p id="hist-sessions">0</p></div>
+            <div><strong>Total Distance</strong><p id="hist-distance">0 m</p></div>
+            <div><strong>Avg Power</strong><p id="hist-power">0 W</p></div>
+          </div>
+          <div id="history-list" class="history"></div>
+        </section>
+      </div>
     </main>
 
     <script type="module" src="app.js"></script>

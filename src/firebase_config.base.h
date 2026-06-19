@@ -11,3 +11,8 @@
 // Optionally set a timezone offset in seconds and DST seconds if you want local timestamps.
 #define NTP_TIMEZONE_OFFSET 0
 #define NTP_DAYLIGHT_OFFSET 0
+
+// Pool / training location for live outdoor weather (Open-Meteo, no API key needed).
+// Set these to the latitude / longitude of your pool. Example below is Buenos Aires.
+#define WEATHER_LAT "-34.60"
+#define WEATHER_LON "-58.38"

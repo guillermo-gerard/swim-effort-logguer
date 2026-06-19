@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "swim-effort-21cfa",
     "public": "webapp",
     "ignore": [
       "firebase.json",
